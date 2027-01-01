@@ -98,7 +98,11 @@ jobs:
           rm -rf "$dir" && mkdir -p "$(dirname "$dir")"
           git -C "$dir" init -q
           git -C "$dir" remote add origin https://github.com/blacktop/symbolicator.git
-          git -C "$dir" fetch --depth 1 --filter=blob:none origin "$SIG_REF" || git -C "$dir" fetch --depth 1 --filter=blob:none origin HEAD
+          # plain shallow fetch is more compatible than --filter=blob:none on runners
+          if ! git -C "$dir" fetch --depth 1 origin "$SIG_REF"; then
+            echo "pinned SHA fetch failed, falling back to HEAD"
+            git -C "$dir" fetch --depth 1 origin HEAD
+          fi
           git -C "$dir" checkout -q --detach FETCH_HEAD
           test -d "$dir/kernel"
           echo "SIG_DIR=$dir/kernel" >> "$GITHUB_ENV"
