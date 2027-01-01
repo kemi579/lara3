@@ -1,0 +1,22 @@
+URL=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+=== 1. plain GET, browser UA ===
+http_code=403 size=111
+=== 2. Range 0-0, browser UA ===
+http_code=403 size=111
+=== 3. plain GET, default curl UA ===
+http_code=403 size=111
+=== 4. GET with Accept + Referer ===
+http_code=403 size=111
+=== 5. HEAD request ===
+Date: Fri, 01 Jan 2027 17:45:33 GMT
+x-cdn: fsly
+X-Served-By: cache-iad-khef600070-IAD, cache-chi-kmdw8640050-CHI
+X-Cache: Error from cloudfront, MISS, MISS
+X-Cache-Hits: 0, 0
+X-Timer: S1798825533.356390,VS0,VE34
+
+http_code=403
+=== 6. small .zip asset (OTA manifest) ===
+http_code=200 size=4848450725
+=== 7. apple.com reachability ===
+http_code=200
