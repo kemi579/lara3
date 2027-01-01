@@ -119,17 +119,38 @@ jobs:
           URL: ${{ github.event.inputs.url }}
           MODE: ${{ github.event.inputs.mode }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           cd offsets-pipeline
+          LOG="$RUNNER_TEMP/fetch.log"
           python3 scripts/fetch_extract.py \
             --device "$DEV" --build "$BLD" --url "$URL" \
             --mode "$MODE" \
             --out-dir "$RUNNER_TEMP/kc" \
             --cache-dir "$RUNNER_TEMP/kc-cache" \
             --ipsw-bin ipsw \
-            > "$RUNNER_TEMP/fetch.json"
-          cat "$RUNNER_TEMP/fetch.json"
+            > "$RUNNER_TEMP/fetch.json" 2> "$LOG"
+          rc=$?
+          echo "----- fetch.log -----"
+          cat "$LOG" 2>/dev/null || true
+          echo "----- fetch.json -----"
+          cat "$RUNNER_TEMP/fetch.json" 2>/dev/null || true
+          echo "FETCH_RC=$rc"
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::fetch_extract.py failed with rc=$rc (see fetch.log)"
+            exit "$rc"
+          fi
           echo "FETCH_JSON=$RUNNER_TEMP/fetch.json" >> "$GITHUB_ENV"
+
+      - name: Upload fetch log (always)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fetch-log-${{ github.event.inputs.device }}-${{ github.event.inputs.build }}
+          path: |
+            ${{ runner.temp }}/fetch.log
+            ${{ runner.temp }}/fetch.json
+          retention-days: 14
+          if-no-files-found: ignore
 
       - name: Extract offsets (OF2 + probes)
         env:
