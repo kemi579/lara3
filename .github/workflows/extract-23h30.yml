@@ -118,33 +118,26 @@ jobs:
         run: |
           set -uo pipefail
           UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+          MT="--max-time 25"
           out="$RUNNER_TEMP/probe.txt"
           {
             echo "URL=$URL"
             echo "=== 1. plain GET, browser UA ==="
-            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" "$URL" 2>&1 || echo "curl rc=$?"
+            curl -sS $MT -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" "$URL" 2>&1 || echo "curl rc=$?"
             echo "=== 2. Range 0-0, browser UA ==="
-            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -r 0-0 "$URL" 2>&1 || echo "curl rc=$?"
+            curl -sS $MT -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -r 0-0 "$URL" 2>&1 || echo "curl rc=$?"
             echo "=== 3. plain GET, default curl UA ==="
-            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' "$URL" 2>&1 || echo "curl rc=$?"
+            curl -sS $MT -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' "$URL" 2>&1 || echo "curl rc=$?"
             echo "=== 4. GET with Accept + Referer ==="
-            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -H 'Accept: */*' -H 'Referer: https://www.apple.com/' "$URL" 2>&1 || echo "curl rc=$?"
+            curl -sS $MT -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -H 'Accept: */*' -H 'Referer: https://www.apple.com/' "$URL" 2>&1 || echo "curl rc=$?"
             echo "=== 5. HEAD request ==="
-            curl -sS -I -w 'http_code=%{http_code}\n' -A "$UA" "$URL" 2>&1 | tail -8 || echo "curl rc=$?"
+            curl -sS $MT -I -w 'http_code=%{http_code}\n' -A "$UA" "$URL" 2>&1 | tail -8 || echo "curl rc=$?"
             echo "=== 6. small .zip asset (OTA manifest) ==="
             ZIP="https://updates.cdn-apple.com/2026FallFCS/dc2d14f6-b6d9-4e0e-9d91-b21c10e6cf82/com_apple_MobileAsset_SoftwareUpdate/6da37bb57bb5a97f1308c25392f7655b3ac5453b.zip"
-            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" "$ZIP" 2>&1 || echo "curl rc=$?"
+            curl -sS $MT -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" "$ZIP" 2>&1 || echo "curl rc=$?"
             echo "=== 7. apple.com reachability ==="
-            curl -sS -o /dev/null -w 'http_code=%{http_code}\n' -A "$UA" https://www.apple.com/ 2>&1 || echo "curl rc=$?"
-          } > "$out"
-          mkdir -p fetch-logs
-          cp "$out" "fetch-logs/probe-${{ github.run_id }}.txt"
-          git config user.email "ci@lara3.local"
-          git config user.name "lara3 CI"
-          git add "fetch-logs/probe-${{ github.run_id }}.txt"
-          git commit -q -m "ci: probe Apple CDN access for run ${{ github.run_id }}" || echo "::warning::probe commit no-op"
-          git push -q origin "HEAD:${{ github.ref_name }}" || echo "::warning::probe push failed"
-          cat "$out"
+            curl -sS $MT -o /dev/null -w 'http_code=%{http_code}\n' -A "$UA" https://www.apple.com/ 2>&1 || echo "curl rc=$?"
+          } | tee "$out"
 
       - name: Fetch kernelcache
         env:
@@ -183,27 +176,10 @@ jobs:
           path: |
             ${{ runner.temp }}/fetch.log
             ${{ runner.temp }}/fetch.json
+            ${{ runner.temp }}/probe.txt
           retention-days: 14
           if-no-files-found: ignore
 
-      - name: Dump fetch log to repo on failure
-        if: failure()
-        run: |
-          set -uo pipefail
-          mkdir -p fetch-logs
-          stamp="$(date -u +%Y%m%dT%H%M%SZ)-${{ github.run_id }}"
-          {
-            echo "# run ${{ github.run_id }} ${{ github.event.inputs.device }}/${{ github.event.inputs.build }} mode=${{ github.event.inputs.mode }} url=${{ github.event.inputs.url }}"
-            echo "---- fetch.log ----"
-            cat "$RUNNER_TEMP/fetch.log" 2>/dev/null || echo "(no fetch.log)"
-            echo "---- fetch.json ----"
-            cat "$RUNNER_TEMP/fetch.json" 2>/dev/null || echo "(no fetch.json)"
-          } > "fetch-logs/$stamp.log"
-          git config user.email "ci@lara3.local"
-          git config user.name "lara3 CI"
-          git add "fetch-logs/$stamp.log"
-          git commit -q -m "ci: dump fetch log for run ${{ github.run_id }}" || echo "::warning::no changes to commit"
-          git push -q origin "HEAD:${{ github.ref_name }}" || echo "::warning::push of log failed"
 
       - name: Extract offsets (OF2 + probes)
         env:
