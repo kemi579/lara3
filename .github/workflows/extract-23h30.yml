@@ -181,25 +181,24 @@ jobs:
         run: |
           set -euo pipefail
           cd offsets-pipeline
+          mkdir -p dist
           python3 scripts/package_lara.py \
             --db data/offsets.db \
             --device "$DEV" --build "$BLD" \
             --cc cc \
             --signing-key "$KEY_PRIV" \
             --public-key "$KEY_PUB" \
-            --out-dir "$RUNNER_TEMP/lara-pkg"
-          echo "PKG_DIR=$RUNNER_TEMP/lara-pkg" >> "$GITHUB_ENV"
+            --out-dir "dist/lara-pkg"
+          cp "$RECORD" "dist/record.json"
+          cp "$KEY_PUB" "dist/public_key.pem"
+          cp data/offsets.db "dist/offsets.db" 2>/dev/null || true
+          cp data/offsets.csv "dist/offsets.csv" 2>/dev/null || true
           # surface the signed profile JSON path
-          find "$RUNNER_TEMP/lara-pkg" -name '*.json' | sort
+          find dist -name '*.json' | sort
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: lara-profile-${{ github.event.inputs.device }}-${{ github.event.inputs.build }}
-          path: |
-            ${{ RUNNER_TEMP }}/lara-pkg
-            ${{ RUNNER_TEMP }}/record.json
-            ${{ RUNNER_TEMP }}/keys/pub.pem
-            offsets-pipeline/data/offsets.db
-            offsets-pipeline/data/offsets.csv
+          path: dist
           retention-days: 30
