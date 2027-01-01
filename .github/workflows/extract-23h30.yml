@@ -1,0 +1,205 @@
+name: Extract lara profile (iOS 26.7.1 / 23H30)
+
+# Manually-triggered single-target offset extraction for a lara-f2 profile.
+# Mirrors the ios-offsets-db pipeline:
+#   1. install ipsw (blacktop) + capstone + OffsetFinder2 + symbolicator
+#   2. fetch the kernelcache via HTTP ranges (ipsw extract --remote)
+#   3. run OffsetFinder2 + offsets_extract.py  -> per-build record.json
+#   4. ingest into SQLite DB
+#   5. package_lara.py -> signed, compile-checked lara profile JSON
+# Artifacts (profile JSON, public key, record) are uploaded; no Apple
+# binaries are ever committed or uploaded.
+
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: 'Device identifier'
+        required: false
+        default: 'iPhone16,2'
+      build:
+        description: 'Build ID'
+        required: false
+        default: '23H30'
+      version:
+        description: 'iOS version'
+        required: false
+        default: '26.7.1'
+      url:
+        description: 'Apple OTA/IPSW URL for kernelcache'
+        required: false
+        default: 'https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea'
+      mode:
+        description: 'fetch mode: remote (HTTP ranges) or full (download all)'
+        required: false
+        default: 'remote'
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install ipsw (blacktop)
+        run: |
+          set -euo pipefail
+          is_elf() { [ -f "$1" ] && python3 -c 'import sys; f=open(sys.argv[1],"rb"); sys.exit(0 if f.read(4)==b"\x7fELF" else 1)' "$1"; }
+          mkdir -p "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          if ! is_elf "$HOME/.local/bin/ipsw"; then
+            curl -fsSL --retry 4 --retry-delay 3 -o /tmp/ipsw.deb \
+              "https://github.com/blacktop/ipsw/releases/download/v3.1.764/ipsw_3.1.764_linux_x86_64.deb"
+            rm -rf "$RUNNER_TEMP/ipsw-pkg" && mkdir -p "$RUNNER_TEMP/ipsw-pkg"
+            dpkg-deb -x /tmp/ipsw.deb "$RUNNER_TEMP/ipsw-pkg"
+            bin_path="$(find "$RUNNER_TEMP/ipsw-pkg" -type f \( -path '*/usr/bin/ipsw' -o -path '*/usr/local/bin/ipsw' -o -name ipsw \) | while read -r c; do if is_elf "$c"; then echo "$c"; break; fi; done | head -n1)"
+            if [ -z "$bin_path" ]; then
+              echo "::error::ELF ipsw binary not found in .deb"
+              find "$RUNNER_TEMP/ipsw-pkg" -maxdepth 5 -ls || true
+              exit 1
+            fi
+            install -m 0755 "$bin_path" "$HOME/.local/bin/ipsw"
+            rm -rf /tmp/ipsw.deb "$RUNNER_TEMP/ipsw-pkg"
+          fi
+          ipsw version
+
+      - name: Install aria2 (for full mode)
+        if: github.event.inputs.mode == 'full'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends aria2
+
+      - name: Install Python dependencies
+        run: python3 -m pip install --quiet capstone
+
+      - name: Fetch OffsetFinder2 (pinned)
+        run: |
+          set -euo pipefail
+          OF2_REF="fc5e8ed065ff9cd209a3bfe817911bf621119136"
+          dir="$RUNNER_TEMP/OffsetFinder2"
+          rm -rf "$dir" && mkdir -p "$dir"
+          git -C "$dir" init -q
+          git -C "$dir" remote add origin https://github.com/c22dev/OffsetFinder2.git
+          git -C "$dir" fetch --depth 1 origin "$OF2_REF"
+          git -C "$dir" checkout -q --detach FETCH_HEAD
+          test -f "$dir/terminus_profile.py"
+          # apply ios-offsets-db compatibility patch (idempotent)
+          python3 offsets-pipeline/scripts/of2_compat_patch.py "$dir" || echo "::warning::OF2 compat patch skipped"
+          echo "OF2_DIR=$dir" >> "$GITHUB_ENV"
+
+      - name: Fetch symbolicator signatures (pinned)
+        run: |
+          set -euo pipefail
+          SIG_REF="72fb30ae623e1c5bdbbd882accb8a58fa12ff66f"
+          dir="$RUNNER_TEMP/symbolicator"
+          rm -rf "$dir" && mkdir -p "$(dirname "$dir")"
+          git -C "$dir" init -q
+          git -C "$dir" remote add origin https://github.com/blacktop/symbolicator.git
+          git -C "$dir" fetch --depth 1 --filter=blob:none origin "$SIG_REF" || git -C "$dir" fetch --depth 1 --filter=blob:none origin HEAD
+          git -C "$dir" checkout -q --detach FETCH_HEAD
+          test -d "$dir/kernel"
+          echo "SIG_DIR=$dir/kernel" >> "$GITHUB_ENV"
+
+      - name: Generate Ed25519 keypair
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/keys"
+          openssl genpkey -algorithm Ed25519 -out "$RUNNER_TEMP/keys/priv.pem"
+          openssl pkey -in "$RUNNER_TEMP/keys/priv.pem" -pubout -out "$RUNNER_TEMP/keys/pub.pem"
+          echo "KEY_PRIV=$RUNNER_TEMP/keys/priv.pem" >> "$GITHUB_ENV"
+          echo "KEY_PUB=$RUNNER_TEMP/keys/pub.pem" >> "$GITHUB_ENV"
+
+      - name: Fetch kernelcache
+        env:
+          DEV: ${{ github.event.inputs.device }}
+          BLD: ${{ github.event.inputs.build }}
+          URL: ${{ github.event.inputs.url }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          set -euo pipefail
+          cd offsets-pipeline
+          python3 scripts/fetch_extract.py \
+            --device "$DEV" --build "$BLD" --url "$URL" \
+            --mode "$MODE" \
+            --out-dir "$RUNNER_TEMP/kc" \
+            --cache-dir "$RUNNER_TEMP/kc-cache" \
+            --ipsw-bin ipsw \
+            > "$RUNNER_TEMP/fetch.json"
+          cat "$RUNNER_TEMP/fetch.json"
+          echo "FETCH_JSON=$RUNNER_TEMP/fetch.json" >> "$GITHUB_ENV"
+
+      - name: Extract offsets (OF2 + probes)
+        env:
+          DEV: ${{ github.event.inputs.device }}
+          BLD: ${{ github.event.inputs.build }}
+          VER: ${{ github.event.inputs.version }}
+          URL: ${{ github.event.inputs.url }}
+        run: |
+          set -euo pipefail
+          cd offsets-pipeline
+          KC="$(jq -r '.kernelcache' "$FETCH_JSON")"
+          echo "kernelcache: $KC"
+          python3 scripts/extract_build.py \
+            --device "$DEV" --build "$BLD" --version "$VER" --url "$URL" \
+            --kernelcache "$KC" \
+            --of2-dir "$OF2_DIR" --sig-dir "$SIG_DIR" --ipsw-bin ipsw \
+            --kexts-dir "$RUNNER_TEMP/kexts" \
+            --out "$RUNNER_TEMP/record.json"
+          echo "RECORD=$RUNNER_TEMP/record.json" >> "$GITHUB_ENV"
+
+      - name: Ingest into DB
+        env:
+          DEV: ${{ github.event.inputs.device }}
+          BLD: ${{ github.event.inputs.build }}
+          VER: ${{ github.event.inputs.version }}
+        run: |
+          set -euo pipefail
+          cd offsets-pipeline
+          mkdir -p data/builds
+          dev_dir="data/builds/$(echo "$DEV" | tr ',' '_')"
+          mkdir -p "$dev_dir"
+          cp "$RECORD" "$dev_dir/${VER}_${BLD}.json"
+          # rebuild DB from the single record; disable baseline (24A435 refs
+          # do not apply to a 26.x build).
+          python3 scripts/ingest.py \
+            --builds-dir data/builds \
+            --db data/offsets.db \
+            --csv data/offsets.csv \
+            --kexts-csv data/kexts.csv \
+            --index data/index.json \
+            --readme data/README.md \
+            --baseline ""
+          echo "DB=data/offsets.db" >> "$GITHUB_ENV"
+
+      - name: Package + sign lara profile
+        env:
+          DEV: ${{ github.event.inputs.device }}
+          BLD: ${{ github.event.inputs.build }}
+        run: |
+          set -euo pipefail
+          cd offsets-pipeline
+          python3 scripts/package_lara.py \
+            --db data/offsets.db \
+            --device "$DEV" --build "$BLD" \
+            --cc cc \
+            --signing-key "$KEY_PRIV" \
+            --public-key "$KEY_PUB" \
+            --out-dir "$RUNNER_TEMP/lara-pkg"
+          echo "PKG_DIR=$RUNNER_TEMP/lara-pkg" >> "$GITHUB_ENV"
+          # surface the signed profile JSON path
+          find "$RUNNER_TEMP/lara-pkg" -name '*.json' | sort
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lara-profile-${{ github.event.inputs.device }}-${{ github.event.inputs.build }}
+          path: |
+            ${{ RUNNER_TEMP }}/lara-pkg
+            ${{ RUNNER_TEMP }}/record.json
+            ${{ RUNNER_TEMP }}/keys/pub.pem
+            offsets-pipeline/data/offsets.db
+            offsets-pipeline/data/offsets.csv
+          retention-days: 30

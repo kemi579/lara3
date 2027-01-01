@@ -1,0 +1,92 @@
+[
+  {
+    "device": "iPhone19,2",
+    "build": "24A435",
+    "source_device": "iPhone19,2",
+    "source_build": "24A437",
+    "reason": "27.0 RC kernel == 27.0 release kernel; no public 24A435 IPSW for iPhone19,x",
+    "evidence": "24A435, 24A437 and 24A446 extra_db_offsets are byte-for-byte identical (including kernel_uuid) on all 81 public devices where 24A435 exists; iPhone19,2 24A437/24A446 share UUID 99771081-F0A2-3AA5-A97F-3A3FCEE987C3",
+    "caveat": "24A435 has no public iPhone19,2 IPSW; kernel UUID cleared to empty because target kernel was not directly verified"
+  },
+  {
+    "device": "iPhone19,3",
+    "build": "24A435",
+    "source_device": "iPhone19,3",
+    "source_build": "24A437",
+    "reason": "27.0 RC kernel == 27.0 release kernel; no public 24A435 IPSW for iPhone19,x",
+    "evidence": "24A435, 24A437 and 24A446 extra_db_offsets are byte-for-byte identical (including kernel_uuid) on all 81 public devices where 24A435 exists; iPhone19,3 24A437/24A446 share UUID 99771081-F0A2-3AA5-A97F-3A3FCEE987C3",
+    "caveat": "24A435 has no public iPhone19,3 IPSW; kernel UUID cleared to empty because target kernel was not directly verified"
+  },
+  {
+    "device": "iPhone19,7",
+    "build": "24A435",
+    "source_device": "iPhone19,7",
+    "source_build": "24A437",
+    "reason": "27.0 RC kernel == 27.0 release kernel; no public 24A435 IPSW for iPhone19,x",
+    "evidence": "24A435, 24A437 and 24A446 extra_db_offsets are byte-for-byte identical (including kernel_uuid) on all 81 public devices where 24A435 exists; iPhone19,7 24A437/24A446 share UUID 99771081-F0A2-3AA5-A97F-3A3FCEE987C3",
+    "caveat": "24A435 has no public iPhone19,7 IPSW; kernel UUID cleared to empty because target kernel was not directly verified"
+  },
+  {
+    "device": "iPhone19,2",
+    "build": "24A427",
+    "source_device": "iPhone19,2",
+    "source_build": "24A437",
+    "reason": "27.0 preinstalled iPhone19,x build; FilzaJailed27 aliases 24A427 -> 24A437",
+    "evidence": "AppleDB 24A427: iOS 27.0, preinstalled=true, deviceMap iPhone19,2/19,3/19,7, no sources; FilzaJailed27 terminus/krw/krw.m RunningBuild(): '24A427 is the 27.0 build preinstalled on the iPhone 19 line; only 24A437 was published for those devices' -> returns 24A437",
+    "caveat": "No public 24A427 kernelcache; alias is based on same device/version/train and FilzaJailed27 mapping; kernel UUID cleared"
+  },
+  {
+    "device": "iPhone19,3",
+    "build": "24A427",
+    "source_device": "iPhone19,3",
+    "source_build": "24A437",
+    "reason": "27.0 preinstalled iPhone19,x build; FilzaJailed27 aliases 24A427 -> 24A437",
+    "evidence": "AppleDB 24A427: iOS 27.0, preinstalled=true, deviceMap iPhone19,2/19,3/19,7, no sources; FilzaJailed27 terminus/krw/krw.m RunningBuild(): '24A427 is the 27.0 build preinstalled on the iPhone 19 line; only 24A437 was published for those devices' -> returns 24A437",
+    "caveat": "No public 24A427 kernelcache; alias is based on same device/version/train and FilzaJailed27 mapping; kernel UUID cleared"
+  },
+  {
+    "device": "iPhone19,7",
+    "build": "24A427",
+    "source_device": "iPhone19,7",
+    "source_build": "24A437",
+    "reason": "27.0 preinstalled iPhone19,x build; FilzaJailed27 aliases 24A427 -> 24A437",
+    "evidence": "AppleDB 24A427: iOS 27.0, preinstalled=true, deviceMap iPhone19,2/19,3/19,7, no sources; FilzaJailed27 terminus/krw/krw.m RunningBuild(): '24A427 is the 27.0 build preinstalled on the iPhone 19 line; only 24A437 was published for those devices' -> returns 24A437",
+    "caveat": "No public 24A427 kernelcache; alias is based on same device/version/train and FilzaJailed27 mapping; kernel UUID cleared"
+  },
+  {
+    "device": "iPhone19,2",
+    "build": "24A8428",
+    "source_device": "iPhone19,2",
+    "source_build": "24A437",
+    "reason": "27.0 preinstalled RaveHW build for iPhone19,x; issue #50 requests 24A8428; alias to same-device 24A437",
+    "evidence": "AppleDB 24A8428: iOS 27.0, buildTrain RaveHW, preinstalled=true, deviceMap iPhone19,2/19,3/19,7, no sources; same device and 27.0 release train as 24A437; iPhone19,3 24A437/24A446 share UUID 99771081-F0A2-3AA5-A97F-3A3FCEE987C3. Rejected 24A94425 (iPhone19,4 27.1): different UUID (13EAB5BF), text_exec_base 0xab80000 vs 0xab2c000, image_size 0x49e4000 vs 0x4998000, allproc/rootvnode/host_stats differ",
+    "caveat": "No public 24A8428 kernelcache; alias to same-device 24A437 is unverified on-device; kernel UUID cleared to empty so verifier accepts unknown UUID; if target fails, update from real kernelcache when available"
+  },
+  {
+    "device": "iPhone19,3",
+    "build": "24A8428",
+    "source_device": "iPhone19,3",
+    "source_build": "24A437",
+    "reason": "27.0 preinstalled RaveHW build for iPhone19,x; issue #50 requests 24A8428; alias to same-device 24A437",
+    "evidence": "AppleDB 24A8428: iOS 27.0, buildTrain RaveHW, preinstalled=true, deviceMap iPhone19,2/19,3/19,7, no sources; same device and 27.0 release train as 24A437; iPhone19,3 24A437/24A446 share UUID 99771081-F0A2-3AA5-A97F-3A3FCEE987C3. Rejected 24A94425 (iPhone19,4 27.1): different UUID (13EAB5BF), text_exec_base 0xab80000 vs 0xab2c000, image_size 0x49e4000 vs 0x4998000, allproc/rootvnode/host_stats differ",
+    "caveat": "No public 24A8428 kernelcache; alias to same-device 24A437 is unverified on-device; kernel UUID cleared to empty so verifier accepts unknown UUID; if target fails, update from real kernelcache when available"
+  },
+  {
+    "device": "iPhone19,7",
+    "build": "24A8428",
+    "source_device": "iPhone19,7",
+    "source_build": "24A437",
+    "reason": "27.0 preinstalled RaveHW build for iPhone19,x; issue #50 requests 24A8428; alias to same-device 24A437",
+    "evidence": "AppleDB 24A8428: iOS 27.0, buildTrain RaveHW, preinstalled=true, deviceMap iPhone19,2/19,3/19,7, no sources; same device and 27.0 release train as 24A437; iPhone19,7 24A437/24A446 share UUID 99771081-F0A2-3AA5-A97F-3A3FCEE987C3. Rejected 24A94425 (iPhone19,4 27.1): different UUID (13EAB5BF), text_exec_base 0xab80000 vs 0xab2c000, image_size 0x49e4000 vs 0x4998000, allproc/rootvnode/host_stats differ",
+    "caveat": "No public 24A8428 kernelcache; alias to same-device 24A437 is unverified on-device; kernel UUID cleared to empty so verifier accepts unknown UUID; if target fails, update from real kernelcache when available"
+  },
+  {
+    "device": "iPhone19,4",
+    "build": "24A94232",
+    "source_device": "iPhone19,4",
+    "source_build": "24A94425",
+    "reason": "27.1 factory preinstalled iPhone Duo build; FilzaJailed27 aliases 24A94232 -> 24A94425; issue #24",
+    "evidence": "AppleDB 24A94232: iOS 27.1, preinstalled=true, deviceMap iPhone19,4, no sources; FilzaJailed27 terminus/krw/krw.m RunningBuild(): '24A94232 (iPhone Duo, 27.1) has no firmware listed anywhere; its kernel is the one in 24A94425' -> returns 24A94425; issue #24 commenters report same kernel as tested 27.1",
+    "caveat": "No public 24A94232 kernelcache; alias to same-device 24A94425 is based on FilzaJailed27 + reporter reports; kernel UUID cleared to empty so verifier accepts unknown UUID"
+  }
+]

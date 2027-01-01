@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "device": "iPhone17,5",
+  "build": "24A435",
+  "version": "27.0",
+  "description": "Known-good 27.0 RC 24A435 values used as a cross-check. Sources: slopius/80_remotecall_offsets.md, slopius/60_lara_blockers_static.md, slopius/62_lara_static_all.md (incl. erratum to 60), slopius/85_terminus_port.md, lara_port/lara/lara/kexploit/offsets.m, slopius/STATE.md. Only values the pipeline actually derives are listed in strict.",
+  "strict": {
+    "symbol.allproc": "0xfffffff00b79c280",
+    "symbol.kernproc": "0xfffffff007e837d0",
+    "symbol.rootvnode": "0xfffffff00b79cd50",
+    "kernel.static_kernel_base": "0xfffffff00700c000",
+    "kernel.image_size": "0x49a0000",
+    "kernel.text_exec_base": "0xfffffff00ab60000",
+    "kernel.trace_ring_base": "0xfffffff00b968e80",
+    "kernel.trace_ring_counter": "0xfffffff00b980e80",
+    "kernel.host_vm_info64_control_base": "0xfffffff00b714128",
+    "kernel.host_vm_info64_data_base": "0xfffffff00b802030",
+    "kernel.host_vm_info64_size": "0x1a0",
+    "kernel.bulk_read_control_base": "0xfffffff00b714218",
+    "kernel.bulk_read_data_base": "0xfffffff00b8022cc",
+    "kernel.bulk_read_ack_control_base": "0xfffffff00b714150",
+    "kernel.bulk_read_ack_data_base": "0xfffffff00b8021d0",
+    "kernel.host_stats_umull_site": "0xfffffff00abdb9fc",
+    "ane.read_post_object_link_offset": "0x2710",
+    "ane.read_sink_low_plane": "0xed",
+    "ane.read_sink_high_plane": "0xee",
+    "ane.write_low_plane": "0x5d",
+    "ane.write_high_plane": "0x5e",
+    "ane.exact_bind_vector_offset": "0x160",
+    "ane.hwx_cpusubtype": "0x9",
+    "ane.zero_map_count": "0x1",
+    "ane.ane_helper": "0xfffffff008c69800",
+    "ane.ane_immediate_caller": "0xfffffff008c6837c",
+    "ane.ane_consumer": "0xfffffff008c52490",
+    "ane.ane_frame_size": "0x2b0",
+    "thread.thread_options": "0xc8",
+    "thread.thread_ctid": "0x4f0",
+    "thread.thread_mutex_lock_word": "0x440",
+    "thread.thread_mutex_lck_mtx_s": "0x438",
+    "thread.thread_mach_exc_info_os_reason": "0x3b8",
+    "thread.thread_mach_exc_info_exception_type": "0x3bc",
+    "thread.thread_mach_exc_info_code": "0x3c0",
+    "thread.thread_mach_exc_info_subcode": "0x3c8",
+    "thread.thread_ast": "0x434",
+    "thread.thread_machine_CpuDatap": "0x1b8",
+    "thread.thread_machine_kstackptr": "0x150",
+    "thread.thread_machine_rop_pid": "0x1c8",
+    "thread.thread_machine_jop_pid": "0x1d0",
+    "thread.thread_id": "0x4e8",
+    "thread.thread_cthread_self": "0x140",
+    "thread.arm_kernel_saved_state_sp": "0x60",
+    "task.task_exc_guard": "0x614",
+    "task.task_security_config": "0x6ac",
+    "ipc.ipc_space_is_table": "0x48",
+    "ipc.sizeof_ipc_entry": "0x18",
+    "ipc.ipc_entry_ie_object": "0x0",
+    "ipc.ipc_entry_ie_bits": "0x8",
+    "vm.vm_map_page_shift": "0x2c",
+    "vm.vm_map_lock": "0x30",
+    "vm.vm_map_pmap": "0x58",
+    "vm.vm_map_entry_start": "0x10",
+    "vm.vm_map_entry_end": "0x18",
+    "vm.vm_map_entry_object_or_delta": "0x28",
+    "vm.vm_map_entry_alias": "0x30",
+    "vm.vm_map_entry_flags": "0x38",
+    "vm.vm_map_entry_wired_count": "0x3c",
+    "vm.vm_object_vo_un1_vou_size": "0x18",
+    "vm.vm_object_ref_count": "0x28",
+    "vm.vm_map_entry_size": "0x40",
+    "vm.vm_map_entry_lock": "0x0",
+    "vm.vm_map_entry_next": "0x8",
+    "vm.vm_map_entry_links_next": "0x8",
+    "vm.vm_map_entry_bitfields": "0x20",
+    "vm.vm_map_entry_submap_flag": "0x24",
+    "vm.vm_map_entry_object_pointer": "0x28",
+    "vm.vm_map_entry_alias_offset": "0x30",
+    "vm.vm_map_hdr": "0x0",
+    "vm.vm_map_header_links_next": "0x0",
+    "vm.vm_map_header_nentries": "0x28",
+    "vm.vm_object_size": "0x18",
+    "vm.vm_object_refcount": "0x28",
+    "proc.filedesc_fd_ofiles": "0x28",
+    "proc.filedesc_fd_cdir": "0x48",
+    "proc.fd_ofiles": "0x28",
+    "proc.fileproc_fp_glob": "0x10",
+    "proc.fileglob_fg_data": "0x38",
+    "proc.fileglob_fg_flag": "0x10",
+    "proc.fileglob_socket": "0x38",
+    "proc.proc_p_fd_ofiles": "0xf8",
+    "carrier.socket_so_rcv": "0x70",
+    "carrier.socket_rcv_queue": "0x70",
+    "carrier.socket_sb_cc": "0x70",
+    "carrier.socket_sb_hiwat": "0x74",
+    "carrier.socket_sb_mbcnt": "0x78",
+    "carrier.socket_sb_mbmax": "0x7c",
+    "carrier.socket_sb_ctl": "0x80",
+    "carrier.socket_sb_lowat": "0x84",
+    "carrier.socket_sb_mb": "0x88",
+    "carrier.socket_sb_mbtail": "0x90",
+    "carrier.socket_rcv_tail": "0x90",
+    "carrier.socket_sb_lastrecord": "0x98",
+    "carrier.socket_sb_so": "0xa0",
+    "carrier.socket_sb_flags": "0xf0",
+    "carrier.socket_rcv_flags": "0xf0",
+    "carrier.socket_sb_idealsize": "0xf4",
+    "carrier.mbuf_m_next": "0x0",
+    "carrier.mbuf_m_nextpkt": "0x8",
+    "carrier.mbuf_m_data": "0x10",
+    "carrier.mbuf_m_len": "0x18",
+    "carrier.mbuf_m_type": "0x1c",
+    "carrier.mbuf_m_flags": "0x1e",
+    "carrier.mbuf_m_ext_buf": "0x20",
+    "carrier.mbuf_m_ext_free": "0x28",
+    "carrier.mbuf_m_ext_size": "0x30",
+    "carrier.mbuf_m_ext_arg": "0x38",
+    "carrier.mbuf_m_ext_refflags": "0x40",
+    "carrier.socket_pid_hash_descriptor": "0xfffffff00b840308",
+    "carrier.socket_aperture_count_pointer": "0xfffffff007e83bf8",
+    "carrier.socket_aperture_table_pointer": "0xfffffff007e83c00",
+    "carrier.socket_debug": "0xfffffff00b79c0b8",
+    "carrier.ptov_enabled": "0xfffffff007e83bf0",
+    "carrier.ptov_count_pointer": "0xfffffff007e83bf8",
+    "carrier.ptov_table_pointer": "0xfffffff007e83c00",
+    "pmap.pmap_root_tte": "0x0",
+    "pmap.pmap_root_ttep": "0x8",
+    "thread.thread_jop_flags": "0x100",
+    "thread.cpu_pending_ast": "0x4c",
+    "vnode.vnode_v_parent": "0xc0",
+    "vnode.vnode_v_data": "0xe0"
+  },
+  "kernel_meta_strict": {
+    "kernel_sha256": "81809bdf30bd19ef61fee53345621cb171a34c7dafcc7ab122cd5ff67e1ac672",
+    "kernel_size": 78036992,
+    "fileset_text_base": "0xfffffff007004000",
+    "kernel_text_base": "0xfffffff00700c000",
+    "image_size": "0x49a0000"
+  },
+  "known_tool_variance": {
+    "kernel.scratch_base": {
+      "offsetfinder2_auto": "0xfffffff00b97de80",
+      "slopius_85_profile": "0xfffffff00b9a9000",
+      "note": "OffsetFinder2 auto picks ring-tail (0xb97de80); slopius/85 profile used scratch_base 0xb9a9000. Both are inside the writable pre-__LINKINFO tail; treat as tool/evidence variance, not a mismatch."
+    },
+    "ane.capabilities": {
+      "offsetfinder2_auto": "0xfef",
+      "slopius_85_profile": "0xbe7",
+      "note": "OffsetFinder2 derives 0xfef (NoTargetZero direct exact write plan, hardware-untested for subtype 9); lara profile advertised 0xbe7. Override with --capabilities if a validated evidence JSON is supplied."
+    }
+  },
+  "known_not_yet_probed": {
+    "vm_map_header": {
+      "report_60": {
+        "header_first_entry": "0x8",
+        "nentries": "0x20"
+      },
+      "report_62_erratum": {
+        "header_first_entry": "0x0",
+        "nentries": "0x28",
+        "links_prev": "0x8",
+        "links_start": "0x10",
+        "links_end": "0x18"
+      },
+      "note": "Report 62 corrects report 60; lara offsets.m 27.0 block still carries 0x8/0x20 while laraTERMINUS fix uses 0x0/0x28. Current probes extract page_shift/lock/pmap and vm_map_entry fields, not header links/nentries; verify read-only on device before use."
+    },
+    "extra_lara_offsets_in_offsets_m": [
+      "thread_t_tro=0x418",
+      "thread_ro_tro_proc=0x18",
+      "thread_ro_tro_task=0x28",
+      "thread_machine_upcb=0x110",
+      "thread_machine_contextdata=0x108",
+      "thread_task_threads_next=0x408",
+      "thread_task_threads_prev=0x410",
+      "thread_ro_tro_exc_actions=0x30",
+      "proc_p_list_le_next=0x0",
+      "proc_p_list_le_prev=0x8",
+      "proc_p_proc_ro=0x18",
+      "proc_p_pid=0x60",
+      "proc_p_fd=0xd0",
+      "proc_p_flag=0x454",
+      "proc_p_textvp=0x538",
+      "proc_p_name=0x56d",
+      "proc_ro_pr_task=0x8",
+      "proc_ro_p_ucred=0x30",
+      "ucred_cr_label=0x78",
+      "label_l_perpolicy_amfi=0x8",
+      "label_l_perpolicy_sandbox=0x10",
+      "task_itk_space=0x310",
+      "task_threads_next=0x50",
+      "task_map=0x28",
+      "task_proc_ro=0x3c8",
+      "ipc_port_ip_kobject=0x50",
+      "sizeof_proc=0x768",
+      "proc_task_alloc=0xe38",
+      "vnode_v_name=0xb8",
+      "vnode_v_parent=0xc0",
+      "vnode_v_data=0xe0",
+      "vnode_v_mount=0xd8",
+      "namecache_nc_vp=0x50",
+      "namecache_nc_dvp=0x48",
+      "namecache_nc_name=0x60"
+    ]
+  },
+  "lara_offsets_27_0_reference": {
+    "off_arm_kernel_saved_state_sp": "0x60",
+    "off_ipc_entry_ie_object": "0x0",
+    "off_ipc_port_ip_kobject": "0x50",
+    "off_ipc_space_is_table": "0x48",
+    "off_label_l_perpolicy_amfi": "0x8",
+    "off_label_l_perpolicy_sandbox": "0x10",
+    "off_proc_p_fd": "0xd0",
+    "off_proc_p_flag": "0x454",
+    "off_proc_p_list_le_next": "0x0",
+    "off_proc_p_list_le_prev": "0x8",
+    "off_proc_p_name": "0x56d",
+    "off_proc_p_pid": "0x60",
+    "off_proc_p_proc_ro": "0x18",
+    "off_proc_p_textvp": "0x538",
+    "off_proc_ro_p_ucred": "0x30",
+    "off_proc_ro_pr_task": "0x8",
+    "off_task_itk_space": "0x310",
+    "off_task_map": "0x28",
+    "off_task_task_exc_guard": "0x614",
+    "off_task_threads_next": "0x50",
+    "off_thread_ast": "0x434",
+    "off_thread_ctid": "0x4f0",
+    "off_thread_guard_exc_info_code": "0x3c0",
+    "off_thread_mach_exc_info_code": "0x3c0",
+    "off_thread_mach_exc_info_exception_type": "0x3bc",
+    "off_thread_mach_exc_info_os_reason": "0x3b8",
+    "off_thread_machine_contextdata": "0x108",
+    "off_thread_machine_jop_pid": "0x1d0",
+    "off_thread_machine_kstackptr": "0x150",
+    "off_thread_machine_rop_pid": "0x1c8",
+    "off_thread_machine_upcb": "0x110",
+    "off_thread_mutex_lck_mtx_data": "0x440",
+    "off_thread_options": "0xc8",
+    "off_thread_ro_tro_proc": "0x18",
+    "off_thread_ro_tro_task": "0x28",
+    "off_thread_t_tro": "0x418",
+    "off_thread_task_threads_next": "0x408",
+    "off_ucred_cr_label": "0x78",
+    "off_vm_map_entry_links_next": "0x8",
+    "off_vm_map_entry_vme_alias": "0x30",
+    "off_vm_map_entry_vme_object_or_delta": "0x28",
+    "off_vm_map_hdr": "0x0",
+    "off_vm_map_header_links_next": "0x0",
+    "off_vm_map_header_nentries": "0x28",
+    "off_vm_named_entry_backing_copy": "0x10",
+    "off_vm_named_entry_size": "0x20",
+    "off_vm_object_ref_count": "0x28",
+    "off_vm_object_vo_un1_vou_size": "0x18",
+    "sizeof_ipc_entry": "0x18"
+  },
+  "reference_offsets": {},
+  "reference_offsets_policy": "No baseline reference offsets are applied. All 30 former baseline-only fields are derived for every build by static probes, ObjC type-encoding checks, accessor scans, or anchored build-invariant layout rules (pmap root tte/ttep, etc.); baseline strict values remain validation-only. Legacy fallback is kept for historical reference only and is not merged by ingest.py.",
+  "reference_offsets_legacy_fallback": {
+    "thread_machine_contextdata": {
+      "category": "thread",
+      "value": "0x108",
+      "source": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+    },
+    "thread_machine_upcb": {
+      "category": "thread",
+      "value": "0x110",
+      "source": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+    },
+    "proc_p_fd": {
+      "category": "proc",
+      "value": "0xd0",
+      "source": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+    },
+    "proc_p_name": {
+      "category": "proc",
+      "value": "0x56d",
+      "source": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+    },
+    "proc_ro_p_ucred": {
+      "category": "proc",
+      "value": "0x30",
+      "source": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+    },
+    "ucred_cr_label": {
+      "category": "proc",
+      "value": "0x78",
+      "source": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+    },
+    "label_l_perpolicy_amfi": {
+      "category": "proc",
+      "value": "0x8",
+      "source": "lara offsets.m 27.0 block"
+    },
+    "label_l_perpolicy_sandbox": {
+      "category": "proc",
+      "value": "0x10",
+      "source": "slopius/80_remotecall_offsets.md; lara offsets.m 27.0 block"
+    },
+    "vm_map_entry_links_next": {
+      "category": "vm",
+      "value": "0x8",
+      "source": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+    },
+    "vm_map_hdr": {
+      "category": "vm",
+      "value": "0x0",
+      "source": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+    },
+    "vm_map_header_links_next": {
+      "category": "vm",
+      "value": "0x0",
+      "source": "slopius/62 erratum; lara offsets.m 27.0 block"
+    },
+    "vm_map_header_nentries": {
+      "category": "vm",
+      "value": "0x28",
+      "source": "slopius/62 erratum; lara offsets.m 27.0 block"
+    },
+    "vm_named_entry_backing_copy": {
+      "category": "vm",
+      "value": "0x10",
+      "source": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+    },
+    "vm_named_entry_size": {
+      "category": "vm",
+      "value": "0x20",
+      "source": "slopius/62_lara_static_all.md; lara offsets.m 27.0 block"
+    },
+    "vm_map_entry_lock": {
+      "category": "vm",
+      "value": "0x0",
+      "source": "slopius/62_lara_static_all.md (+0x00 lock/state)"
+    },
+    "vm_map_entry_next": {
+      "category": "vm",
+      "value": "0x8",
+      "source": "slopius/62_lara_static_all.md (+0x08 vme_next)"
+    },
+    "filedesc_fd_cdir": {
+      "category": "proc",
+      "value": "0x48",
+      "source": "slopius/60_lara_blockers_static.md; lara offsets.m 27.0 block"
+    },
+    "fileglob_fg_flag": {
+      "category": "proc",
+      "value": "0x10",
+      "source": "slopius/60_lara_blockers_static.md (fileglob fg_flag +0x10)"
+    },
+    "thread_jop_flags": {
+      "category": "thread",
+      "value": "0x100",
+      "source": "slopius/90_optimization.md \u00a73 (thread+0x100 bit0 JOP disable)"
+    },
+    "vnode_v_parent": {
+      "category": "vnode",
+      "value": "0xc0",
+      "source": "slopius/60_lara_blockers_static.md"
+    },
+    "vnode_v_data": {
+      "category": "vnode",
+      "value": "0xe0",
+      "source": "slopius/60_lara_blockers_static.md"
+    },
+    "socket_pid_hash_descriptor": {
+      "category": "carrier",
+      "value": "0xfffffff00b840308",
+      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
+    },
+    "socket_aperture_count_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf8",
+      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV count ptr"
+    },
+    "socket_aperture_table_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83c00",
+      "source": "slopius/91_carrier_static.md \u00a71.2; slopius/90 PTOV table"
+    },
+    "socket_debug": {
+      "category": "carrier",
+      "value": "0xfffffff00b79c0b8",
+      "source": "slopius/91_carrier_static.md \u00a71.2/1.4"
+    },
+    "ptov_enabled": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf0",
+      "source": "slopius/90_optimization.md \u00a71 (PTOV table enabled)"
+    },
+    "ptov_count_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83bf8",
+      "source": "slopius/90_optimization.md \u00a71"
+    },
+    "ptov_table_pointer": {
+      "category": "carrier",
+      "value": "0xfffffff007e83c00",
+      "source": "slopius/90_optimization.md \u00a71"
+    },
+    "pmap_root_tte": {
+      "category": "pmap",
+      "value": "0x0",
+      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x00 root tte VA)"
+    },
+    "pmap_root_ttep": {
+      "category": "pmap",
+      "value": "0x8",
+      "source": "slopius/91_carrier_static.md \u00a71.4 (pmap+0x08 root ttep PA)"
+    }
+  }
+}
