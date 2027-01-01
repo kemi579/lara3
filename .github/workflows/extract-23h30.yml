@@ -131,6 +131,11 @@ jobs:
             curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -H 'Accept: */*' -H 'Referer: https://www.apple.com/' "$URL" 2>&1 || echo "curl rc=$?"
             echo "=== 5. HEAD request ==="
             curl -sS -I -w 'http_code=%{http_code}\n' -A "$UA" "$URL" 2>&1 | tail -8 || echo "curl rc=$?"
+            echo "=== 6. small .zip asset (OTA manifest) ==="
+            ZIP="https://updates.cdn-apple.com/2026FallFCS/dc2d14f6-b6d9-4e0e-9d91-b21c10e6cf82/com_apple_MobileAsset_SoftwareUpdate/6da37bb57bb5a97f1308c25392f7655b3ac5453b.zip"
+            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" "$ZIP" 2>&1 || echo "curl rc=$?"
+            echo "=== 7. apple.com reachability ==="
+            curl -sS -o /dev/null -w 'http_code=%{http_code}\n' -A "$UA" https://www.apple.com/ 2>&1 || echo "curl rc=$?"
           } > "$out"
           mkdir -p fetch-logs
           cp "$out" "fetch-logs/probe-${{ github.run_id }}.txt"
