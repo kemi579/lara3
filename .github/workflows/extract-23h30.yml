@@ -112,6 +112,35 @@ jobs:
           echo "KEY_PRIV=$RUNNER_TEMP/keys/priv.pem" >> "$GITHUB_ENV"
           echo "KEY_PUB=$RUNNER_TEMP/keys/pub.pem" >> "$GITHUB_ENV"
 
+      - name: Probe Apple CDN access
+        env:
+          URL: ${{ github.event.inputs.url }}
+        run: |
+          set -uo pipefail
+          UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+          out="$RUNNER_TEMP/probe.txt"
+          {
+            echo "URL=$URL"
+            echo "=== 1. plain GET, browser UA ==="
+            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" "$URL" 2>&1 || echo "curl rc=$?"
+            echo "=== 2. Range 0-0, browser UA ==="
+            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -r 0-0 "$URL" 2>&1 || echo "curl rc=$?"
+            echo "=== 3. plain GET, default curl UA ==="
+            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' "$URL" 2>&1 || echo "curl rc=$?"
+            echo "=== 4. GET with Accept + Referer ==="
+            curl -sS -o /dev/null -w 'http_code=%{http_code} size=%{size_download}\n' -A "$UA" -H 'Accept: */*' -H 'Referer: https://www.apple.com/' "$URL" 2>&1 || echo "curl rc=$?"
+            echo "=== 5. HEAD request ==="
+            curl -sS -I -w 'http_code=%{http_code}\n' -A "$UA" "$URL" 2>&1 | tail -8 || echo "curl rc=$?"
+          } > "$out"
+          mkdir -p fetch-logs
+          cp "$out" "fetch-logs/probe-${{ github.run_id }}.txt"
+          git config user.email "ci@lara3.local"
+          git config user.name "lara3 CI"
+          git add "fetch-logs/probe-${{ github.run_id }}.txt"
+          git commit -q -m "ci: probe Apple CDN access for run ${{ github.run_id }}" || echo "::warning::probe commit no-op"
+          git push -q origin "HEAD:${{ github.ref_name }}" || echo "::warning::probe push failed"
+          cat "$out"
+
       - name: Fetch kernelcache
         env:
           DEV: ${{ github.event.inputs.device }}
