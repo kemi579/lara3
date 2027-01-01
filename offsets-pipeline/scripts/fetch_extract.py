@@ -86,14 +86,18 @@ def download_full(url: str, dest_dir: Path, retries: int, timeout: int) -> Path:
     if dest.is_file() and dest.stat().st_size > 100_000_000:
         log(f"[fetch] reusing existing full IPSW {dest}")
         return dest
+    # Apple's updates.cdn-apple.com returns 403 to aria2's default UA; use a browser UA.
+    UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
     if shutil.which("aria2c"):
         cmd = ["aria2c", "--max-connection-per-server=8", "--split=8", "--min-split-size=1M",
                "--max-tries=5", "--retry-wait=3", "--continue=true", "--auto-file-renaming=false",
                "--file-allocation=none", "--console-log-level=warn", "--summary-interval=30",
+               "--user-agent", UA,
                "--dir", str(dest_dir), "--out", dest.name, url]
         run_retry(cmd, timeout=timeout, retries=retries, label="aria2c full IPSW")
     else:
-        cmd = ["curl", "-fL", "--retry", "5", "--retry-delay", "3", "--continue-at", "-", "-o", str(dest), url]
+        cmd = ["curl", "-fL", "--retry", "5", "--retry-delay", "3", "--continue-at", "-",
+               "-A", UA, "-o", str(dest), url]
         run_retry(cmd, timeout=timeout, retries=retries, label="curl full IPSW")
     if not dest.is_file() or dest.stat().st_size < 100_000_000:
         raise RuntimeError(f"downloaded IPSW looks invalid: {dest}")
