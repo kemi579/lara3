@@ -1,0 +1,89 @@
+# run 53174997165 iPhone16,2/23H30 mode=full url=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+---- fetch.log ----
+[fetch] aria2c full IPSW attempt 1/3: aria2c --max-connection-per-server=8 --split=8 --min-split-size=1M --max-tries=5 --retry-wait=3 ...
+[fetch] attempt 1 failed: rc=22
+stdout:
+01/01 17:42:36 [[1;31mERROR[0m] CUID#7 - Download aborted. URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+Exception: [AbstractCommand.cc:351] errorCode=22 URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+  -> [HttpSkipResponseCommand.cc:239] errorCode=22 The response status is not successful. status=403
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+73fc1c|ERR |       0B/s|/home/runner/work/_temp/kc-cache/iPhone16_2_23H30_cc437d57ca12/ipsw/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+
+Status Legend:
+(ERR):error occurred.
+
+aria2 will resume download if the transfer is restarted.
+If there are any errors, then see the log file. See '-l' option in help/man page for details.
+
+stderr:
+[fetch] aria2c full IPSW attempt 2/3: aria2c --max-connection-per-server=8 --split=8 --min-split-size=1M --max-tries=5 --retry-wait=3 ...
+[fetch] attempt 2 failed: rc=22
+stdout:
+01/01 17:42:39 [[1;31mERROR[0m] CUID#7 - Download aborted. URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+Exception: [AbstractCommand.cc:351] errorCode=22 URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+  -> [HttpSkipResponseCommand.cc:239] errorCode=22 The response status is not successful. status=403
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+632645|ERR |       0B/s|/home/runner/work/_temp/kc-cache/iPhone16_2_23H30_cc437d57ca12/ipsw/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+
+Status Legend:
+(ERR):error occurred.
+
+aria2 will resume download if the transfer is restarted.
+If there are any errors, then see the log file. See '-l' option in help/man page for details.
+
+stderr:
+[fetch] aria2c full IPSW attempt 3/3: aria2c --max-connection-per-server=8 --split=8 --min-split-size=1M --max-tries=5 --retry-wait=3 ...
+[fetch] attempt 3 failed: rc=22
+stdout:
+01/01 17:42:46 [[1;31mERROR[0m] CUID#7 - Download aborted. URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+Exception: [AbstractCommand.cc:351] errorCode=22 URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+  -> [HttpSkipResponseCommand.cc:239] errorCode=22 The response status is not successful. status=403
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+4fe4d2|ERR |       0B/s|/home/runner/work/_temp/kc-cache/iPhone16_2_23H30_cc437d57ca12/ipsw/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+
+Status Legend:
+(ERR):error occurred.
+
+aria2 will resume download if the transfer is restarted.
+If there are any errors, then see the log file. See '-l' option in help/man page for details.
+
+stderr:
+Traceback (most recent call last):
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 196, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 154, in main
+    ipsw_path = download_full(args.url, cache_dir / "ipsw", args.retries, args.timeout)
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 97, in download_full
+    run_retry(cmd, timeout=timeout, retries=retries, label="aria2c full IPSW")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 47, in run_retry
+    raise RuntimeError(f"{label or cmd[0]} failed after {retries} attempts: {last}")
+RuntimeError: aria2c full IPSW failed after 3 attempts: rc=22
+stdout:
+01/01 17:42:46 [[1;31mERROR[0m] CUID#7 - Download aborted. URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+Exception: [AbstractCommand.cc:351] errorCode=22 URI=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+  -> [HttpSkipResponseCommand.cc:239] errorCode=22 The response status is not successful. status=403
+
+Download Results:
+gid   |stat|avg speed  |path/URI
+======+====+===========+=======================================================
+4fe4d2|ERR |       0B/s|/home/runner/work/_temp/kc-cache/iPhone16_2_23H30_cc437d57ca12/ipsw/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+
+Status Legend:
+(ERR):error occurred.
+
+aria2 will resume download if the transfer is restarted.
+If there are any errors, then see the log file. See '-l' option in help/man page for details.
+
+stderr:
+---- fetch.json ----
