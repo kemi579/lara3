@@ -152,6 +152,25 @@ jobs:
           retention-days: 14
           if-no-files-found: ignore
 
+      - name: Dump fetch log to repo on failure
+        if: failure()
+        run: |
+          set -uo pipefail
+          mkdir -p fetch-logs
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)-${{ github.run_id }}"
+          {
+            echo "# run ${{ github.run_id }} ${{ github.event.inputs.device }}/${{ github.event.inputs.build }} mode=${{ github.event.inputs.mode }} url=${{ github.event.inputs.url }}"
+            echo "---- fetch.log ----"
+            cat "$RUNNER_TEMP/fetch.log" 2>/dev/null || echo "(no fetch.log)"
+            echo "---- fetch.json ----"
+            cat "$RUNNER_TEMP/fetch.json" 2>/dev/null || echo "(no fetch.json)"
+          } > "fetch-logs/$stamp.log"
+          git config user.email "ci@lara3.local"
+          git config user.name "lara3 CI"
+          git add "fetch-logs/$stamp.log"
+          git commit -q -m "ci: dump fetch log for run ${{ github.run_id }}" || echo "::warning::no changes to commit"
+          git push -q origin "HEAD:${{ github.ref_name }}" || echo "::warning::push of log failed"
+
       - name: Extract offsets (OF2 + probes)
         env:
           DEV: ${{ github.event.inputs.device }}
