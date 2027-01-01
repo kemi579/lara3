@@ -30,9 +30,9 @@ on:
         required: false
         default: 'https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea'
       mode:
-        description: 'fetch mode: remote (HTTP ranges) or full (download all)'
+        description: 'fetch mode: remote (HTTP ranges) or full (download all). Apple CDN blocks ipsw --remote (403), so full is required for OTA .aea.'
         required: false
-        default: 'remote'
+        default: 'full'
 
 jobs:
   extract:
