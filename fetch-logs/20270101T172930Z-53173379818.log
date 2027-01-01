@@ -1,0 +1,33 @@
+# run 53173379818 iPhone16,2/23H30 mode=remote url=https://updates.cdn-apple.com/2026FallFCS/df29b09f-79e0-4630-b004-2cfb974dfd67/com_apple_MobileAsset_SoftwareUpdate/83c3f29bae4f9588ad93959801c5958f44b3cc3138066d4b807c4aa5e6ed.aea
+---- fetch.log ----
+[fetch] ipsw extract --kernel --remote attempt 1/3: ipsw extract --kernel --remote --device iPhone16,2 ...
+[fetch] attempt 1 failed: rc=1
+stdout:
+stderr:   ⨯ unable to download remote zip: failed to open remote zip: remote object size unavailable: 403 Forbidden, Content-Range=""
+
+[fetch] ipsw extract --kernel --remote attempt 2/3: ipsw extract --kernel --remote --device iPhone16,2 ...
+[fetch] attempt 2 failed: rc=1
+stdout:
+stderr:   ⨯ unable to download remote zip: failed to open remote zip: remote object size unavailable: 403 Forbidden, Content-Range=""
+
+[fetch] ipsw extract --kernel --remote attempt 3/3: ipsw extract --kernel --remote --device iPhone16,2 ...
+[fetch] attempt 3 failed: rc=1
+stdout:
+stderr:   ⨯ unable to download remote zip: failed to open remote zip: remote object size unavailable: 403 Forbidden, Content-Range=""
+
+Traceback (most recent call last):
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 192, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 143, in main
+    kc0 = fetch_remote(args.url, args.device, tmp, args.ipsw_bin, args.timeout, args.retries)
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 78, in fetch_remote
+    run_retry(cmd, timeout=timeout, retries=retries, label="ipsw extract --kernel --remote")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/lara3/lara3/offsets-pipeline/scripts/fetch_extract.py", line 47, in run_retry
+    raise RuntimeError(f"{label or cmd[0]} failed after {retries} attempts: {last}")
+RuntimeError: ipsw extract --kernel --remote failed after 3 attempts: rc=1
+stdout:
+stderr:   ⨯ unable to download remote zip: failed to open remote zip: remote object size unavailable: 403 Forbidden, Content-Range=""
+
+---- fetch.json ----
