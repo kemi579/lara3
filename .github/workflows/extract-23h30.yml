@@ -94,18 +94,14 @@ jobs:
         run: |
           set -euo pipefail
           SIG_REF="72fb30ae623e1c5bdbbd882accb8a58fa12ff66f"
+          # codeload tarball is deterministic and avoids flaky git SHA-fetch on runners
           dir="$RUNNER_TEMP/symbolicator"
-          rm -rf "$dir" && mkdir -p "$(dirname "$dir")"
-          git -C "$dir" init -q
-          git -C "$dir" remote add origin https://github.com/blacktop/symbolicator.git
-          # plain shallow fetch is more compatible than --filter=blob:none on runners
-          if ! git -C "$dir" fetch --depth 1 origin "$SIG_REF"; then
-            echo "pinned SHA fetch failed, falling back to HEAD"
-            git -C "$dir" fetch --depth 1 origin HEAD
-          fi
-          git -C "$dir" checkout -q --detach FETCH_HEAD
-          test -d "$dir/kernel"
-          echo "SIG_DIR=$dir/kernel" >> "$GITHUB_ENV"
+          rm -rf "$dir" && mkdir -p "$dir"
+          curl -fsSL -o "$dir/sym.tar.gz" "https://codeload.github.com/blacktop/symbolicator/tar.gz/$SIG_REF"
+          tar -xzf "$dir/sym.tar.gz" -C "$dir"
+          extracted="$(find "$dir" -maxdepth 1 -type d -name 'symbolicator-*' | head -1)"
+          test -n "$extracted" && test -d "$extracted/kernel"
+          echo "SIG_DIR=$extracted/kernel" >> "$GITHUB_ENV"
 
       - name: Generate Ed25519 keypair
         run: |
